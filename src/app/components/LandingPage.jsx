@@ -181,27 +181,92 @@ const faqs = [
     {
         question: "What is RentGidi?",
         answer:
-            "RentGidi is a PropTech marketplace for Nigeria that connects verified tenants with trusted landlords and property managers. It combines property discovery, tenant verification, rent collection, and wallet-powered payments in one experience.",
+            "RentGidi is a PropTech marketplace for Nigeria that connects verified tenants with trusted landlords and property managers. It combines property discovery, tenant verification, rent collection, viewing bookings, and wallet-powered payments in one experience.",
     },
     {
         question: "How does RentGidi verify properties and users?",
         answer:
-            "Our verification workflow reviews identity information, ownership or management documentation, listing details, and relevant property records before a verified status is issued.",
+            "Our verification workflow reviews identity information, ownership or management documentation, listing details, and relevant property records before a verified status is issued. Unverified listings are never shown as verified.",
     },
     {
         question: "Is the RentGidi wallet safe?",
         answer:
-            "RentGidi is being built with bank-grade controls and payment infrastructure connected through CBN-licensed payment switching partners. Sensitive payment operations are protected with layered security and transaction monitoring.",
+            "Yes. RentGidi is being built with bank-grade controls and payment infrastructure connected through CBN-licensed payment switching partners. Sensitive operations like withdrawals and rent payments are protected with 2FA, layered security, and transaction monitoring.",
+    },
+    {
+        question: "How do I fund my RentGidi wallet?",
+        answer:
+            "Go to Wallet → Fund Wallet, enter the amount, and pay with your card or bank transfer via Paystack. Your balance updates instantly and you can use it for viewing deposits, rent, and other payments.",
+    },
+    {
+        question: "How do I withdraw money from my wallet?",
+        answer:
+            "Go to Wallet → Withdraw, enter the amount and your bank details, then confirm with your 2FA / OTP. Withdrawals are processed to your bank account, and you'll get an email with the amount, fee, and reference once it's completed.",
+    },
+    {
+        question: "How does a viewing / inspection booking work?",
+        answer:
+            "Find a property → Book Viewing → pay a small refundable inspection deposit from your wallet. The landlord has a limited time to accept or decline. If they accept, your viewing is scheduled. If they decline or don't respond in time, your full deposit is refunded automatically to your wallet.",
+    },
+    {
+        question: "What happens if I cancel a viewing?",
+        answer:
+            "You can cancel from My Bookings. If you cancel early, you get a full refund. If you cancel late (close to the viewing time), a small portion may go to the landlord as compensation for holding the slot — you'll see the exact refund amount before you confirm.",
+    },
+    {
+        question: "What happens if the landlord cancels or doesn't show up?",
+        answer:
+            "You get a full refund of your inspection deposit. If the landlord doesn't show up or cancels after you've confirmed, you can open a dispute from the booking and our support team will review it and resolve the refund.",
+    },
+    {
+        question: "How does rent payment and escrow work?",
+        answer:
+            "When you pay rent, the money goes into RentGidi secure account — not directly to the landlord. You get a unique release code by email. Do not share that code with the landlord or anybody. After you've moved in and confirmed the property matches the listing. Then you will use it to release the funds to the landlord.",
+    },
+    {
+        question: "What is the release code and why is it important?",
+        answer:
+            "The release code is a one-time code sent to your email after you pay rent from your in app wallet. Keep it secret — anyone with the code can release the funds. Only release funds after you've inspected the property and are satisfied. It cannot be recovered if you lose it, so save the email.",
+    },
+    {
+        question: "Can I split my rent payment?",
+        answer:
+            "No. RentGidi does not supports split payment",
+    },
+    {
+        question: "What if I have a dispute with a landlord or tenant during inspection?",
+        answer:
+            "Open a dispute from the viewing or rent transaction, explain what happened, and attach any proof. The funds stay on hold while support reviews it. Both parties get an email when the dispute is resolved, with the final refund / compensation breakdown.",
+    },
+    {
+        question: "How do I list my property as a landlord?",
+        answer:
+            "Sign into your rentGidi account, complete your profile verification, go to your dashboard, then list your property with photos, price, and availability. Once approved, tenants can discover it, book viewings, and pay rent through RentGidi.",
+    },
+    {
+        question: "Does RentGidi charge landlords or tenants?",
+        answer:
+            "Listing is free during early access. RentGidi charges a small platform fee on completed transactions — like a successful viewing or rent payment — which is shown clearly before you pay. There are no hidden charges.",
+    },
+    {
+        question: "Do I need 2FA to use RentGidi?",
+        answer:
+            "Yes, for money actions. You need to enable 2FA before you can pay rent, withdraw, or release escrow funds. It's there to protect your wallet even if someone gets your password.",
     },
     {
         question: "When will RentGidi launch?",
         answer:
-            "We are currently onboarding early landlords, property managers, and tenants in phases. Join the appropriate waitlist to receive launch updates and priority access.",
+            "RentGidi has already lunched in Lagos and Rivers State and we are soon expanding into other cities in Nigeria",
     },
     {
         question: "Will RentGidi be available outside Lagos?",
         answer:
             "Yes. Lagos is our first launch market, with expansion planned for Abuja, Port Harcourt, and other major Nigerian cities as verified inventory grows.",
+    },
+    {
+        question: "How do I contact RentGidi support?",
+        answer:
+            "Message us from Support Chat inside the app, or send us a mail at Contact@rentgidiapp.com. For urgent payment issues, include your transaction reference so we can find it faster.",
     },
 ];
 

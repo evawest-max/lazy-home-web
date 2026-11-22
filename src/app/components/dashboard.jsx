@@ -868,19 +868,19 @@ export default function Dashboard({ onNavigate, user, setUpdatedFormdata }) {
                                     <VStack spacing={4} align="stretch" pt={4}>
                                         <Grid templateColumns={{ base: "repeat(2, 1fr)", lg: "repeat(4, 1fr)" }} gap={3}>
                                             <Box bg="white" borderRadius="lg" p={4} textAlign="center">
-                                                <Text fontSize="2xl" fontWeight="bold" color="brand.primary">
-                                                    {releasedEscrows}
-                                                </Text>
-                                                <Text fontSize="xs" color="brand.gray.600">
-                                                    Released
-                                                </Text>
-                                            </Box>
-                                            <Box bg="white" borderRadius="lg" p={4} textAlign="center">
                                                 <Text fontSize="2xl" fontWeight="bold" color="brand.success">
                                                     {releasingEscrows}
                                                 </Text>
                                                 <Text fontSize="xs" color="brand.gray.600">
                                                     Releasing
+                                                </Text>
+                                            </Box>
+                                            <Box bg="white" borderRadius="lg" p={4} textAlign="center">
+                                                <Text fontSize="2xl" fontWeight="bold" color="brand.primary">
+                                                    {releasedEscrows}
+                                                </Text>
+                                                <Text fontSize="xs" color="brand.gray.600">
+                                                    Released
                                                 </Text>
                                             </Box>
                                             <Box bg="white" borderRadius="lg" p={4} textAlign="center">
@@ -896,7 +896,7 @@ export default function Dashboard({ onNavigate, user, setUpdatedFormdata }) {
                                                     {releaseFailedEscrows}
                                                 </Text>
                                                 <Text fontSize="xs" color="brand.gray.600">
-                                                    Release faid
+                                                    Release failed
                                                 </Text>
                                             </Box>
                                         </Grid>

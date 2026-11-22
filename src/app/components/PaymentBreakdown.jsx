@@ -343,7 +343,7 @@ export default function PaymentBreakdown({user}) {
                       Your Money is LOCKED
                     </Text>
                     <Text fontSize="sm" color="whiteAlpha.900">
-                      Payment stays locked in your wallet. Landlord CANNOT touch it yet.
+                      Payment stays locked in secure RentGidi Account. Landlord CANNOT touch it yet.
                     </Text>
                   </VStack>
                 </HStack>
@@ -370,7 +370,7 @@ export default function PaymentBreakdown({user}) {
                       You Visit & Inspect
                     </Text>
                     <Text fontSize="sm" color="brand.gray.700">
-                      Take your time. Upload photos. Check everything carefully within 7 days.
+                      Take your time. Check everything carefully within 2 days.
                     </Text>
                   </VStack>
                 </HStack>
@@ -462,7 +462,7 @@ export default function PaymentBreakdown({user}) {
           <HStack spacing={2} bg="brand.background" py={2} px={4} borderRadius="lg" w="100%" justify="center">
             <ShieldCheck size={16} color="#2E7D32" />
             <Text fontSize="xs" fontWeight="bold" color="brand.success">
-              100% SAFE - Payment stays locked in your wallet.
+              100% SAFE - Payment stays locked in secure RentGidi Account.
             </Text>
           </HStack>
           {!user ? (

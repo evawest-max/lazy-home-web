@@ -1,10 +1,10 @@
-import { Box, VStack, HStack, Text, Badge, Button, Image, Avatar, Divider, Grid, IconButton, Spinner, Heading, useToast } from '@chakra-ui/react';
+import { Box, VStack, HStack, Text, Badge, Button, Image, Avatar, Divider, Grid, IconButton, Spinner, Heading, Modal, ModalOverlay, ModalContent, ModalCloseButton, ModalBody, ModalFooter, useDisclosure, useToast } from '@chakra-ui/react';
 
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getRecommendedProperties, getSingleProperty, saveProperty } from '../../../api';
 import PropertyCard from './PropertyCard';
-import { AlertCircle, ArrowLeft, Bath, Bed, Calendar, Copy, Eye, Heart, LockIcon, Save, Share, Share2, ShieldCheck, Square, Toilet } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Bath, Bed, Calendar, ChevronLeft, ChevronRight, Copy, Eye, Heart, LockIcon, Save, Share, Share2, ShieldCheck, Square, Toilet } from 'lucide-react';
 import { CheckIcon, CopyIcon } from '@chakra-ui/icons';
 
 const formatCurrency = (value) => {
@@ -22,8 +22,14 @@ export default function PropertyDetails({ user }) {
   const [shareSaved, setShareSaved] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [propertySaved, setPropertySaved] = useState(false);
+  const [galleryIndex, setGalleryIndex] = useState(0);
 
   const toast = useToast();
+  const {
+    isOpen: isGalleryOpen,
+    onOpen: onGalleryOpen,
+    onClose: onGalleryClose,
+  } = useDisclosure();
 
   const imageUrls = useMemo(() => {
     const rawImages = property?.media?.images || property?.images || property?.gallery || [];
@@ -41,6 +47,19 @@ export default function PropertyDetails({ user }) {
 
     return [];
   }, [property]);
+
+  const openGallery = (index) => {
+    setGalleryIndex(index);
+    onGalleryOpen();
+  };
+
+  const showPreviousImage = () => {
+    setGalleryIndex((index) => (index - 1 + imageUrls.length) % imageUrls.length);
+  };
+
+  const showNextImage = () => {
+    setGalleryIndex((index) => (index + 1) % imageUrls.length);
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -142,14 +161,29 @@ export default function PropertyDetails({ user }) {
 
   return (
     <Box minH="100vh" bg="brand.background" pb="140px">
-      <Box position="relative">
-        <Image
-          src={imageUrls[currentIndex] || "/placeholder.jpg"}
-          alt={title}
-          h="300px"
+      <Box position="relative" px={{ base: 4, sm: 6, md: 8, lg: 12 }} pt={{ base: 10, md: 12 }}>
+        <Button
+          type="button"
+          display="block"
           w="100%"
-          objectFit="cover"
-        />
+          h="300px"
+          p={0}
+          borderRadius={0}
+          overflow="hidden"
+          aria-label={`Open photo gallery for ${title}`}
+          onClick={() => imageUrls.length > 0 && openGallery(currentIndex)}
+          isDisabled={!imageUrls.length}
+          _hover={{ opacity: 0.95 }}
+          _focusVisible={{ outline: "3px solid", outlineColor: "brand.success", outlineOffset: "-3px" }}
+        >
+          <Image
+            src={imageUrls[currentIndex] || "/placeholder.jpg"}
+            alt={title}
+            h="300px"
+            w="100%"
+            objectFit="cover"
+          />
+        </Button>
 
         <Link to="/property-listings">
           <IconButton
@@ -199,7 +233,84 @@ export default function PropertyDetails({ user }) {
         )}
       </Box>
 
-      <Box bg="white" borderRadius="xl" p={5} boxShadow="sm" mt={6}>
+      {imageUrls.length > 1 && (
+        <HStack
+          pt={3}
+          px={{ base: 4, sm: 6, md: 8, lg: 12 }} 
+          spacing={3}
+          overflowX="auto"
+          aria-label="Property photos"
+        >
+          {imageUrls.map((image, index) => (
+            <Button
+              key={`${image}-thumbnail-${index}`}
+              type="button"
+              flexShrink={0}
+              w="88px"
+              h="64px"
+              p={0}
+              overflow="hidden"
+              borderWidth="2px"
+              borderColor={index === currentIndex ? "brand.success" : "transparent"}
+              aria-label={`Open photo ${index + 1} of ${imageUrls.length}`}
+              onClick={() => openGallery(index)}
+            >
+              <Image
+                src={image}
+                alt={`${title}, photo ${index + 1}`}
+                w="full"
+                h="full"
+                objectFit="cover"
+              />
+            </Button>
+          ))}
+        </HStack>
+      )}
+
+      <Modal isOpen={isGalleryOpen} onClose={onGalleryClose} size="6xl" isCentered>
+        <ModalOverlay bg="blackAlpha.800" />
+        <ModalContent bg="gray.900" color="white" mx={4}>
+          <ModalCloseButton zIndex={1} aria-label="Close photo gallery" />
+          <ModalBody p={{ base: 2, md: 6 }}>
+            <HStack justify="center" spacing={{ base: 2, md: 6 }}>
+              {imageUrls.length > 1 && (
+                <IconButton
+                  icon={<ChevronLeft size={28} />}
+                  aria-label="Previous photo"
+                  onClick={showPreviousImage}
+                  colorScheme="whiteAlpha"
+                  variant="ghost"
+                  isRound
+                  flexShrink={0}
+                />
+              )}
+              <Image
+                src={imageUrls[galleryIndex]}
+                alt={`${title}, photo ${galleryIndex + 1} of ${imageUrls.length}`}
+                maxH={{ base: "65vh", md: "75vh" }}
+                maxW="full"
+                objectFit="contain"
+              />
+              {imageUrls.length > 1 && (
+                <IconButton
+                  icon={<ChevronRight size={28} />}
+                  aria-label="Next photo"
+                  onClick={showNextImage}
+                  colorScheme="whiteAlpha"
+                  variant="ghost"
+                  isRound
+                  flexShrink={0}
+                />
+              )}
+            </HStack>
+          </ModalBody>
+          <ModalFooter justifyContent="center" pt={0} color="whiteAlpha.800">
+            {galleryIndex + 1} / {imageUrls.length}
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+      <Box bg="white" borderRadius="xl"  boxShadow="sm" px={{ base: 4, sm: 6, md: 8, lg: 12 }} pt={{ base: 10, md: 12 }}>
         <Text fontSize="lg" fontWeight="600" color="brand.gray.800" mb={4}>
           Property Video
         </Text>
@@ -216,7 +327,7 @@ export default function PropertyDetails({ user }) {
         </VStack>
       </Box>
 
-      <VStack align="stretch" p={6} spacing={6}>
+      <VStack align="stretch" px={{ base: 4, sm: 6, md: 8, lg: 12 }} pt={{ base: 6, md: 12 }} spacing={6}>
         <Box bg="white" p={4} borderRadius="xl" border="2px solid" borderColor="brand.success">
           <VStack spacing={3} align="stretch">
             <HStack justify="center" bg="brand.success" py={2} px={3} borderRadius="lg">
