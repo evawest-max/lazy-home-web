@@ -153,7 +153,7 @@ const audienceCards = [
             "Collect rent instantly via wallet tracking",
             "Zero listing maintenance stress",
         ],
-        button: "Secure Landlord Access",
+        button: "Join Landlord waitlist",
         url: "https://docs.google.com/forms/d/e/1FAIpQLSdmmOxjur_21B5qCNL-ChsftLZU4tmFy3j8Dts10f2uhgvbUw/viewform?usp=header",
         icon: KeyRound,
         color: GREEN,
@@ -261,7 +261,7 @@ const faqs = [
     {
         question: "Will RentGidi be available outside Lagos?",
         answer:
-            "Yes. Lagos is our first launch market, with expansion planned for Abuja, Port Harcourt, and other major Nigerian cities as verified inventory grows.",
+            "Yes. Lagos and Rivers State are our first launch markets, with expansion planned for Abuja, Warri, and other major Nigerian cities as verified inventory grows.",
     },
     {
         question: "How do I contact RentGidi support?",
@@ -427,7 +427,7 @@ export function LandingPage({ user }) {
                                 <Icon as={Building2} boxSize="18px" />
                             </Flex>
                             RentGidi */}
-                            <Image src={logo} alt="RentGidi Logo" w={{ base: "60px", sm: "80px", md: "150px" }} />
+                            <Image src={logo} alt="RentGidi Logo" w={{ base: "80px", sm: "100px", md: "150px" }} />
                         </Link>
 
                         <HStack display={{ base: "none", lg: "flex" }} flex={1} justify="center" spacing={1}>
@@ -512,7 +512,7 @@ export function LandingPage({ user }) {
                                     <Text>BUILT FOR HOW NIGERIA RENTS</Text>
                                 </HStack>
                                 <Heading as="h1" maxW="650px" color="#112D27" fontSize={{ base: "42px", sm: "54px", xl: "62px" }} lineHeight="1.03" letterSpacing="-.055em">
-                                    Rent & manage properties in Nigeria—<Text as="span" color={GREEN}>seamlessly.</Text>
+                                    Rent & manage properties in Nigeria <Text as="span" color={GREEN}>seamlessly.</Text>
                                 </Heading>
                                 <Text mt={7} maxW="620px" color={SLATE} fontSize="17px" lineHeight="2rem">
                                     RentGidi is a smart PropTech marketplace connecting trusted landlords with verified tenants. List properties, find your next home, and automate rent payments securely with our built-in digital wallet infrastructure.
@@ -650,7 +650,7 @@ export function LandingPage({ user }) {
                         <Grid alignItems="center" templateColumns={{ base: "1fr", lg: "1fr .9fr" }} gap={14}>
                             <Box>
                                 <Text color="#7ADDB9" fontSize="11px" fontWeight="800" letterSpacing=".16em">RENTGIDI IN YOUR POCKET</Text>
-                                <Heading mt={4} maxW="650px" fontSize={{ base: "38px", sm: "54px" }} lineHeight="1.06" letterSpacing="-.05em">Your next home, wallet, and rent history—always within reach.</Heading>
+                                <Heading mt={4} maxW="650px" fontSize={{ base: "38px", sm: "54px" }} lineHeight="1.06" letterSpacing="-.05em">Your next home, wallet, and rent history is always within reach.</Heading>
                                 <Text mt={6} maxW="600px" color="whiteAlpha.700" fontSize="16px" lineHeight="2rem">The RentGidi mobile app is coming soon to iOS and Android. Join the early access list and be first to know when downloads open.</Text>
                                 <HStack mt={8} spacing={3} flexWrap="wrap">
                                     {["App Store", "Google Play"].map((store) => (

@@ -104,7 +104,7 @@ export default function Profile({ onLogout, user }) {
         { label: 'Phone number', status: phoneStatusValue, icon: Phone, path: '/otp' },
         { label: 'Bank account', status: statusValue, icon: CreditCard, path: '/bank-verification' },
         { label: 'Email address', status: emailStatusValue, icon: Mail, path: '/settings' },
-        { label: 'Lazy Homes Terms', status: 'Verified', icon: Users, path: '/support' },
+        { label: 'Rentgidi Terms and Privacy Policy', status: 'Verified', icon: Users, path: '/support' },
     ];
 
     // const user = {
@@ -138,8 +138,8 @@ export default function Profile({ onLogout, user }) {
         return date.toLocaleString();
     };
 
-    const handleLogout = () => {
-        onLogout();
+    const handleLogout = async () => {
+        await onLogout();
 
         navigate('/login');
     };

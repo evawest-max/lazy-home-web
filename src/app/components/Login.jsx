@@ -1,29 +1,44 @@
 import { Box, Button, VStack, Text, Heading, HStack, Divider, useToast } from '@chakra-ui/react';
-import { Mail, Phone, Chrome, ShieldCheck, RefreshCw, Lock, Home, Search, FileText, User } from 'lucide-react';
-import { Link, useLocation, } from 'react-router-dom';
+import { Mail, ShieldCheck, RefreshCw, Lock } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import { GoogleLogin } from '@react-oauth/google';
 import { googleSignIn } from '../../../api';
-import { useEffect } from 'react';
-import { color } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 
 export default function Login({ onLogin }) {
   const { state } = useLocation();
-  const toast = useToast()
+  const toast = useToast();
+
+  const googleBoxRef = useRef(null);
+  const [googleWidth, setGoogleWidth] = useState(350);
+
+  useEffect(() => {
+    if (!googleBoxRef.current) return;
+
+    const updateWidth = () => {
+      const w = googleBoxRef.current.offsetWidth;
+      // Google caps at 400, min is 200
+      setGoogleWidth(Math.min(400, Math.max(200, w)));
+    };
+
+    updateWidth();
+
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(googleBoxRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const handleGoogleSuccess = async (credentialResponse) => {
-    console.log(credentialResponse);
     try {
       const idToken = credentialResponse.credential;
-      const { data } = await googleSignIn(idToken); // call backend
+      const { data } = await googleSignIn(idToken);
       localStorage.setItem('token', data.accessToken);
-      console.log('Google Sign-In successful:', data.data.user);
       onLogin(data.data.user);
     } catch (err) {
-      console.log(err)
       toast({
         title: 'Google Sign-In Failed',
-        description: err?.response.data?.message || 'An error occurred during Google Sign-In.',
+        description: err?.response?.data?.message || 'An error occurred during Google Sign-In.',
         status: 'error',
         duration: 5000,
         isClosable: true,
@@ -32,8 +47,15 @@ export default function Login({ onLogin }) {
   };
 
   const handleGoogleError = () => {
-    console.log('Google Login Failed or email not verified');
+    toast({
+      title: 'Google Sign-In Failed',
+      description: 'Please try again.',
+      status: 'error',
+      duration: 5000,
+      isClosable: true,
+    });
   };
+
   return (
     <Box minH="100vh" bg="brand.background" px={6} py={12}>
       <VStack spacing={8} maxW="400px" mx="auto">
@@ -42,8 +64,10 @@ export default function Login({ onLogin }) {
             Welcome Back
           </Heading>
           {state?.email && (
-            <Text color="brand.gray.600" fontSize="sm" textAlign="center" px={4} whiteSpace="pre-wrap" >
-              We sent a code to <Box fontWeight="bold" color="green.600" >{state?.email}</Box>. Check your inbox.
+            <Text color="brand.gray.600" fontSize="sm" textAlign="center" px={4}>
+              We sent a code to{' '}
+              <Text as="span" fontWeight="bold" color="green.600">{state.email}</Text>
+              . Check your inbox.
             </Text>
           )}
           <Text color="brand.gray.600">
@@ -60,41 +84,41 @@ export default function Login({ onLogin }) {
               </Text>
             </HStack>
 
-            <VStack spacing={3} w="100%">
-              <HStack spacing={3} justify="space-between" w="100%">
-                <HStack spacing={2} flex={1}>
-                  <RefreshCw size={16} color="#2E7D32" />
-                  <Text fontSize="xs" color="brand.gray.700">Full refund guarantee</Text>
-                </HStack>
-                <HStack spacing={2} flex={1}>
-                  <Lock size={16} color="#2E7D32" />
-                  <Text fontSize="xs" color="brand.gray.700">RentGidi protected</Text>
-                </HStack>
+            <HStack spacing={3} justify="space-between" w="100%">
+              <HStack spacing={2} flex={1}>
+                <RefreshCw size={16} color="#2E7D32" />
+                <Text fontSize="xs" color="brand.gray.700">Full refund guarantee</Text>
               </HStack>
-            </VStack>
+              <HStack spacing={2} flex={1}>
+                <Lock size={16} color="#2E7D32" />
+                <Text fontSize="xs" color="brand.gray.700">RentGidi protected</Text>
+              </HStack>
+            </HStack>
           </VStack>
         </Box>
 
         <VStack spacing={4} w="100%">
           <Box
+            ref={googleBoxRef}
             w="100%"
-            // variant="secondary"
-            // leftIcon={<Chrome size={20} />}
-            size="lg"
             border="2px solid"
             borderColor="green.700"
             borderRadius="md"
-            _hover={{ bg: 'brand.gray.50' }}
-            color="green.700"
-            fontWeight="bold"
+            overflow="hidden"
+            sx={{
+              "& > div": {
+                width: "100% !important",
+                display: "flex",
+                justifyContent: "center",
+              },
+            }}
           >
             <GoogleLogin
-              theme="filled_white"   // options: "outline", "filled_blue", "filled_black"
-              size="large"          // options: "large", "medium", "small"
-              shape="rectangular"          // options: "rectangular", "pill", "circle"
+              theme="outline"
+              size="large"
+              shape="rectangular"
               text="continue_with"
-              w="100%"
-              h="100%"
+              width={googleWidth}
               onSuccess={handleGoogleSuccess}
               onError={handleGoogleError}
             />
@@ -108,26 +132,14 @@ export default function Login({ onLogin }) {
               size="sm"
               justifyContent="flex-start"
               gap="20%"
-              weight="sm"
               h="40px"
               color="gray.600"
-              borderradius="md"
+              borderRadius="md"
               _hover={{ bg: 'brand.gray.100' }}
             >
               Continue with Email/Password
             </Button>
           </Link>
-
-          {/* <Link to="/otp" style={{ width: '100%' }}>
-            <Button
-              w="100%"
-              variant="secondary"
-              leftIcon={<Phone size={20} />}
-              size="lg"
-            >
-              Continue with Phone
-            </Button>
-          </Link> */}
         </VStack>
 
         <HStack w="100%">
@@ -145,7 +157,14 @@ export default function Login({ onLogin }) {
         </Link>
 
         <Text fontSize="xs" color="brand.gray.500" textAlign="center">
-          By continuing, you agree to RentGidi Terms of Service and Privacy Policy
+          By continuing, you agree to{' '}
+          <Link to="/terms" style={{ color: '#00695C', textDecoration: 'underline' }}>
+            RentGidi Terms
+          </Link>{' '}
+          and{' '}
+          <Link to="/privacy-policy" style={{ color: '#00695C', textDecoration: 'underline' }}>
+            Privacy Policy
+          </Link>
         </Text>
       </VStack>
 
@@ -153,4 +172,3 @@ export default function Login({ onLogin }) {
     </Box>
   );
 }
-

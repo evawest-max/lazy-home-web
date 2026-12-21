@@ -23,6 +23,7 @@ import {
   useToast
 } from "@chakra-ui/react";
 import { confirmAccount, getActiveSettlementAccount, getBankcodes, verifyBankAccount } from "../../../api";
+import Navbar from "./Navbar";
 
 export default function BankVerificationForm({ user }) {
   const [banks, setBanks] = useState([]);
@@ -246,6 +247,7 @@ export default function BankVerificationForm({ user }) {
           </CardBody>
         </Card>
       </Box>
+      <Navbar />
     </Box>
   );
 }

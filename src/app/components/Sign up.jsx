@@ -43,9 +43,9 @@ export default function SignUp() {
       phone,
       password,
       passwordConfirm: confirmPassword,
-      referal : referalCode
+      referal: referalCode
     };
-
+    console.log('register payload', payload);
     try {
       const res = await registerUser(payload);
       console.log('register success', res);
@@ -64,7 +64,7 @@ export default function SignUp() {
 
   return (
     <Box minH="100vh" bg="brand.background" px={6} py={12}>
-      <VStack spacing={8} maxW="420px" mx="auto">
+      <VStack spacing={8} maxW="420px" mx="auto" mb={12} align="center">
 
         {/* Header */}
         <VStack spacing={3} textAlign="center">
@@ -80,7 +80,7 @@ export default function SignUp() {
         <Box bg="white" borderRadius="2xl" p={6} boxShadow="xl" w="100%">
           <form onSubmit={handleSubmit} style={{ width: "100%" }}>
             <VStack spacing={4}>
-              <FormControl>
+              <FormControl isRequired>
                 <FormLabel>Full Name</FormLabel>
                 <Text fontSize="sm" color="brand.gray.600">
                   (As it appears on your BVN or ID card)
@@ -93,7 +93,7 @@ export default function SignUp() {
                 />
               </FormControl>
 
-              <FormControl>
+              <FormControl isRequired>
                 <FormLabel>Email Address</FormLabel>
                 <Input
                   type="email"
@@ -104,7 +104,7 @@ export default function SignUp() {
                 />
               </FormControl>
 
-              <FormControl>
+              <FormControl isRequired>
                 <FormLabel>Phone Number</FormLabel>
                 <Input
                   type="tel"
@@ -115,7 +115,7 @@ export default function SignUp() {
                 />
               </FormControl>
 
-              <FormControl>
+              <FormControl isRequired>
                 <FormLabel>Password</FormLabel>
                 <Input
                   type="password"
@@ -126,7 +126,7 @@ export default function SignUp() {
                 />
               </FormControl>
 
-              <FormControl>
+              <FormControl isRequired>
                 <FormLabel>Confirm Password</FormLabel>
                 <Input
                   type="password"
@@ -138,7 +138,7 @@ export default function SignUp() {
               </FormControl>
 
               <FormControl>
-                <FormLabel>Referal code</FormLabel>
+                <FormLabel>Referal code (Optional)</FormLabel>
                 <Input
                   type="text"
                   placeholder="fsddw1"
@@ -160,6 +160,17 @@ export default function SignUp() {
                   {success}
                 </Alert>
               )}
+              {/* Terms */}
+              <Text fontSize="xs" color="gray.500" textAlign="center">
+                By signing up, you agree to RentGidi{' '}
+                <Link to="/terms" style={{ color: '#319795', textDecoration: 'underline' }}>
+                  Terms
+                </Link>{' '}
+                and{' '}
+                <Link to="/privacy-policy" style={{ color: '#319795', textDecoration: 'underline' }}>
+                  Privacy Policy
+                </Link>
+              </Text>
               <Button
                 type="submit"
                 w="100%"
@@ -200,10 +211,7 @@ export default function SignUp() {
           </Text>
         </Text>
 
-        {/* Terms */}
-        <Text fontSize="xs" color="gray.500" textAlign="center">
-          By signing up, you agree to RentGidi Terms and Privacy Policy
-        </Text>
+
       </VStack>
 
       <Navbar active="sign up" />

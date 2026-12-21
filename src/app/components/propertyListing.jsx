@@ -241,7 +241,7 @@ export default function PropertyListing({ user }) {
                                 {/* <Text fontSize="2xl" fontWeight="bold" color="white">
                                     RentGidi
                                 </Text> */}
-                                <Image src={logo} alt="RentGidi Logo" w={{ base: "80px", sm: "80px", md: "150px" }} />
+                                <Image src={logo} alt="RentGidi Logo" w={{ base: "80px", sm: "100px", md: "150px" }} />
                                 {user && <Text fontSize="xs" color="whiteAlpha.800">
                                     Welcome back, {user.fullName.split(' ')[0]}!
                                 </Text>}

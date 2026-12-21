@@ -49,6 +49,7 @@ import AdminAppReviewsPage from './components/AdminComponents/AdminAppReviewsPag
 import AdminLandlordReviewsPage from './components/AdminComponents/AdminLandlordReviewsPage';
 import AdminSupportChat from './components/AdminComponents/AdminSupportChat';
 import { LandingPage } from './components/LandingPage';
+import TermsAndPrivacy from './components/TermsAndPrivacy';
 
 const LISTING_DRAFT_KEY = 'listingFormData';
 
@@ -366,6 +367,8 @@ export default function App() {
             <Route path="/" element={<LandingPage user={user} />} />
             <Route path="/login" element={!user ? <Login onLogin={login} /> : <Navigate to="/dashboard" />} />
             <Route path="/signup" element={!user ? <SignUp /> : <Navigate to="/dashboard" />} />
+            <Route path="/terms" element={<TermsAndPrivacy initialSection="terms" />} />
+            <Route path="/privacy-policy" element={<TermsAndPrivacy initialSection="privacy" />} />
             <Route path="/otp" element={loadingUser ? (<Spinner />) : user ? <OTPVerification phone={user.phone} /> : <Navigate to="/login" />} />
             <Route path="/login-form" element={!user ? <SignInForm onLogin={login} /> : <Navigate to="/dashboard" />} />
             <Route path="/forgot-password" element={!user ? <ForgotPassword /> : <Navigate to="/dashboard" />} />
@@ -395,12 +398,12 @@ export default function App() {
             {/* <Route path="/profile" element={!user ? <Navigate to="/login" /> : <Profile onLogout={logout} user={user} />} /> */}
             <Route path="/wallet" element={loadingUser ? (<Spinner />) : user ? (<Wallet user={user} />) : (<Navigate to="/login" />)} />
             <Route path="/notifications" element={loadingUser ? (<Spinner />) : user ? <Notifications user={user} /> : <Navigate to="/login" />} />
-            <Route path="/bank-verification" element={user ? <BankVerificationForm user={user} /> : <Navigate to="/login" />} />
-            <Route path="/verify_ID" element={user ? <IdentityVerification /> : <Navigate to="/login" />} />
-            <Route path="/edit-profile" element={user ? <EditProfile user={user} /> : <Navigate to="/login" />} />
-            <Route path="/change-password" element={user ? <ChangePassword user={user} /> : <Navigate to="/login" />} />
+            <Route path="/bank-verification" element={loadingUser ? (<Spinner />) : user ? <BankVerificationForm user={user} /> : <Navigate to="/login" />} />
+            <Route path="/verify_ID" element={loadingUser ? (<Spinner />) : user ? <IdentityVerification /> : <Navigate to="/login" />} />
+            <Route path="/edit-profile" element={loadingUser ? (<Spinner />) : user ? <EditProfile user={user} /> : <Navigate to="/login" />} />
+            <Route path="/change-password" element={loadingUser ? (<Spinner />) : user ? <ChangePassword user={user} /> : <Navigate to="/login" />} />
             <Route path="/security" element={loadingUser ? (<Spinner />) : user ? <ChangePassword user={user} /> : <Navigate to="/login" />} />
-            <Route path="/settings" element={user ? <ListProperty /> : <Navigate to="/login" />} />
+            <Route path="/settings" element={loadingUser ? (<Spinner />) : user ? <ListProperty /> : <Navigate to="/login" />} />
             <Route path="/support" element={loadingUser ? (<Spinner />) : user ? <SupportChat user={user} /> : <Navigate to="/login" />} />
             <Route path="/financial-dashboard" element={loadingUser ? (<Spinner />) : user && user.role == "super_admin" ? (<AdminFinancialSummary onLogout={logout} user={user} />) : (<Navigate to="/login" />)} />
             <Route path="/wallet-management" element={loadingUser ? (<Spinner />) : user && (user.role == "super_admin" || user.role == "admin") ? (<AdminWalletManagement onLogout={logout} user={user} />) : (<Navigate to="/login" />)} />

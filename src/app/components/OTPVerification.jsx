@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Box, VStack, Heading, Text, HStack, PinInput, PinInputField, Button, useToast } from '@chakra-ui/react';
 import { ShieldCheck } from 'lucide-react';
 import { sendOTP, verifyOTP } from '../../../api.js';
+import Navbar from './Navbar.jsx';
 
 export default function OTPVerification({ phone }) {
   const [otpSent, setOtpSent] = useState(false);
@@ -160,6 +161,7 @@ export default function OTPVerification({ phone }) {
           </Text>
         )}
       </VStack>
+      <Navbar />
     </Box>
   );
 }
